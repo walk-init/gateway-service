@@ -1836,6 +1836,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/cookie-parser@npm:^1.4.10":
+  version: 1.4.10
+  resolution: "@types/cookie-parser@npm:1.4.10"
+  peerDependencies:
+    "@types/express": "*"
+  checksum: 10c0/5e2c0e0fd9cb47eae5bd7cd73768b36b7711594cbd07969a03f015118d57b832291726d9cb7bd350c9e3a1707e5e2f082e7e0635e8ce335474897ab940d55771
+  languageName: node
+  linkType: hard
+
 "@types/cookiejar@npm:^2.1.5":
   version: 2.1.5
   resolution: "@types/cookiejar@npm:2.1.5"
@@ -2352,24 +2361,31 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@walkcat/contracts@npm:^0.0.3":
-  version: 0.0.3
-  resolution: "@walkcat/contracts@npm:0.0.3"
-  dependencies:
-    "@nestjs/microservices": "npm:^11.1.24"
-    rxjs: "npm:^7.8.2"
-  checksum: 10c0/67dc9490478a8a8b53a1233c4702cd49789bc703c594e8b42956a18086eb48cdb8526e522d0e5838d0294a673d4ed1ebced09c0ed5829282c7d203b6dece01a2
+"@walkcat/common@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@walkcat/common@npm:1.0.0"
+  checksum: 10c0/16b838a770c591206d8bd2eb53892d768d46a4beb629b7b2d49278d2a65ae518f8b3b58ee488fa4ff6185a293e333b2970b8a9bbc3db211b2d233101cb04e87b
   languageName: node
   linkType: hard
 
-"@walkcat/core@npm:^1.0.3":
-  version: 1.0.3
-  resolution: "@walkcat/core@npm:1.0.3"
+"@walkcat/contracts@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@walkcat/contracts@npm:1.0.2"
+  dependencies:
+    "@nestjs/microservices": "npm:^11.1.24"
+    rxjs: "npm:^7.8.2"
+  checksum: 10c0/d2385250c22a2cd5683498cfed105e35735ab8b5008226f731f5f0d185c1e0ef698fc8c2c2c13b80074e0547bbbbd15d07a0dc78a4de958bf18d9082dc5b2ee8
+  languageName: node
+  linkType: hard
+
+"@walkcat/core@npm:^1.0.4":
+  version: 1.0.4
+  resolution: "@walkcat/core@npm:1.0.4"
   dependencies:
     "@trivago/prettier-plugin-sort-imports": "npm:^5.2.2"
   peerDependencies:
-    prettier: 3.0.0
-  checksum: 10c0/b23db16930daf91b3e244069a38651d2201cf035bddcb22da76b43a3eac991a815c906083e744a0c5a11613dd8640f6462cf04231163d57289f02457f6b0b9fd
+    prettier: ^3.0.0
+  checksum: 10c0/b24059a5cdb1b65fb12144ed0349b67736947ef9f3c4df6787870877161382b28cb954ba22380a5e2bf3bdf6cb27fae3c7b3fd0702c14afbca96721a450e7cfe
   languageName: node
   linkType: hard
 
@@ -3338,6 +3354,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cookie-parser@npm:^1.4.7":
+  version: 1.4.7
+  resolution: "cookie-parser@npm:1.4.7"
+  dependencies:
+    cookie: "npm:0.7.2"
+    cookie-signature: "npm:1.0.6"
+  checksum: 10c0/46bef553de409031b69a6074ce512d131a98e4fa12612669f1a9c3dd98d56897a31db86a3f4338d4a3a895c6f8d5cfd6fa4d99cdf588e0e8eda655efc3f384dc
+  languageName: node
+  linkType: hard
+
+"cookie-signature@npm:1.0.6":
+  version: 1.0.6
+  resolution: "cookie-signature@npm:1.0.6"
+  checksum: 10c0/b36fd0d4e3fef8456915fcf7742e58fbfcc12a17a018e0eb9501c9d5ef6893b596466f03b0564b81af29ff2538fd0aa4b9d54fe5ccbfb4c90ea50ad29fe2d221
+  languageName: node
+  linkType: hard
+
 "cookie-signature@npm:^1.2.1, cookie-signature@npm:^1.2.2":
   version: 1.2.2
   resolution: "cookie-signature@npm:1.2.2"
@@ -3345,7 +3378,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cookie@npm:^0.7.1":
+"cookie@npm:0.7.2, cookie@npm:^0.7.1":
   version: 0.7.2
   resolution: "cookie@npm:0.7.2"
   checksum: 10c0/9596e8ccdbf1a3a88ae02cf5ee80c1c50959423e1022e4e60b91dd87c622af1da309253d8abdb258fb5e3eacb4f08e579dc58b4897b8087574eee0fd35dfa5d2
@@ -4233,21 +4266,24 @@ __metadata:
     "@nestjs/schematics": "npm:^11.0.0"
     "@nestjs/swagger": "npm:^11.4.4"
     "@nestjs/testing": "npm:^11.0.1"
+    "@types/cookie-parser": "npm:^1.4.10"
     "@types/express": "npm:^5.0.0"
     "@types/jest": "npm:^30.0.0"
     "@types/node": "npm:^22.10.7"
     "@types/supertest": "npm:^6.0.2"
-    "@walkcat/contracts": "npm:^0.0.3"
-    "@walkcat/core": "npm:^1.0.3"
+    "@walkcat/common": "npm:^1.0.0"
+    "@walkcat/contracts": "npm:^1.0.2"
+    "@walkcat/core": "npm:^1.0.4"
     class-transformer: "npm:^0.5.1"
     class-validator: "npm:^0.15.1"
+    cookie-parser: "npm:^1.4.7"
     eslint: "npm:^9.18.0"
     eslint-config-prettier: "npm:^10.0.1"
     eslint-plugin-prettier: "npm:^5.2.2"
     format: "npm:^0.2.2"
     globals: "npm:^16.0.0"
     jest: "npm:^30.0.0"
-    prettier: "npm:^3.4.2"
+    prettier: "npm:^3.9.5"
     reflect-metadata: "npm:^0.2.2"
     rxjs: "npm:^7.8.1"
     source-map-support: "npm:^0.5.21"
@@ -6010,12 +6046,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:^3.4.2":
-  version: 3.8.3
-  resolution: "prettier@npm:3.8.3"
+"prettier@npm:^3.9.5":
+  version: 3.9.5
+  resolution: "prettier@npm:3.9.5"
   bin:
     prettier: bin/prettier.cjs
-  checksum: 10c0/754816fd7593eb80f6376d7476d463e832c38a12f32775a82683adb6e35b772b1f484d65f19401507b983a8c8a7cd5a4a9f12006bd56491e8f35503473f77473
+  checksum: 10c0/0349dd9e6d8010965de6f69e6b6ee2484b8caf78c66675afced6c75ad60ff24c3a2a4f41153fb8adeaee4d8f539641b48cebc71d283cec4d146e9962126c5ceb
   languageName: node
   linkType: hard
 

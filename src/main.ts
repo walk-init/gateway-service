@@ -5,6 +5,7 @@ import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
 import { SwaggerModule } from '@nestjs/swagger'
 import { GrpcExceptionFilter } from '@shared/filters'
+import cookieParser from 'cookie-parser'
 
 import {
 	GatewayCorsConfig,
@@ -20,6 +21,8 @@ async function bootstrap() {
 	const config = app.get(ConfigService)
 
 	const logger = new Logger()
+
+	app.use(cookieParser(config.getOrThrow<string>('COOKIE_SECRET')))
 
 	app.useGlobalPipes(new ValidationPipe(GatewayValidationsConfig()))
 	app.useGlobalFilters(new GrpcExceptionFilter())

@@ -1,5 +1,5 @@
 import { HttpStatus } from '@nestjs/common'
-import { HttpStatusModifier, RpcStatus } from '@shared/enums'
+import { HttpStatusModifier, RpcStatus } from '@walkcat/common/dist/enums'
 
 export const GRPC_TO_HTTP_STATUS: Record<
 	RpcStatus,

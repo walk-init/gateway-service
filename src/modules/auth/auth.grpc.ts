@@ -2,6 +2,8 @@ import { Inject, Injectable, OnModuleInit } from '@nestjs/common'
 import type { ClientGrpc } from '@nestjs/microservices'
 import {
 	AuthServiceClient,
+	RefreshTokenRequest,
+	RefreshTokenResponse,
 	SendOTPRequest,
 	SendOTPResponse,
 	VerifyOTPRequest,
@@ -26,5 +28,10 @@ export class AuthClientGrpc implements OnModuleInit {
 	}
 	public verifyOtp(request: VerifyOTPRequest): Observable<VerifyOTPResponse> {
 		return this.authService.verifyOtp(request)
+	}
+	public refreshToken(
+		request: RefreshTokenRequest
+	): Observable<RefreshTokenResponse> {
+		return this.authService.refreshToken(request)
 	}
 }
