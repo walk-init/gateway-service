@@ -1,3 +1,3 @@
-import config from '@walkcat/core/prettier';
+import config from '@walkcat/core/prettier'
 
-export default config;
+export default config

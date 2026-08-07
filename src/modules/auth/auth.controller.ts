@@ -1,6 +1,7 @@
 import {
 	Body,
 	Controller,
+	Get,
 	HttpCode,
 	HttpStatus,
 	Post,
@@ -9,7 +10,8 @@ import {
 	UnauthorizedException
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import { ApiOkResponse, ApiOperation } from '@nestjs/swagger'
+import { ApiBearerAuth, ApiOkResponse, ApiOperation } from '@nestjs/swagger'
+import { CurrentUser, Protected, Public } from '@shared/decorators'
 import { isDevelopment } from '@shared/utils/isDevel'
 import type { Request, Response } from 'express'
 import { lastValueFrom } from 'rxjs'
@@ -17,6 +19,7 @@ import { lastValueFrom } from 'rxjs'
 import { AuthClientGrpc } from './auth.grpc'
 import { SendOtpRequest, VerifyOtpRequest } from './dto'
 
+@Public()
 @Controller('auth')
 export class AuthController {
 	constructor(
@@ -111,6 +114,13 @@ export class AuthController {
 	): Promise<{ ok: boolean }> {
 		this.clearCookieMethod(res, 'refreshToken')
 		return { ok: true }
+	}
+
+	@Protected()
+	@ApiBearerAuth()
+	@Get('account')
+	public async getAccount(@CurrentUser('id') id: string) {
+		return id
 	}
 
 	private setCookieMethod(

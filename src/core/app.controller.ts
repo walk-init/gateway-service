@@ -1,32 +1,33 @@
-import { Controller, Get } from "@nestjs/common";
+import { Controller, Get } from '@nestjs/common'
+import { ApiOkResponse, ApiOperation } from '@nestjs/swagger'
+import { Public } from '@shared/decorators'
 
-import { ApiOkResponse, ApiOperation } from "@nestjs/swagger";
-import { HealthResponse } from "./dto/response";
+import { HealthResponse } from './dto/response'
 
 @Controller()
 export class AppController {
+	@ApiOperation({
+		summary: 'Welcome to the Gateway Service',
+		description: 'This is the welcome message for the Gateway Service'
+	})
+	@Get()
+	public getHello() {
+		return 'Hello World'
+	}
 
-  @ApiOperation({
-    summary: "Welcome to the Gateway Service",
-    description: "This is the welcome message for the Gateway Service",
-  })
-  @Get()
-  public getHello() {
-    return "Hello World";
-  }
-
-  @ApiOperation({
-    summary: "Health check",
-    description: "This is the health check for the Gateway Service",
-  })
-  @ApiOkResponse({
-    description: "The health of the Gateway Service",
-    type: HealthResponse,
-  })
-  @Get("health")
-  public getHealth() {
-    return {
-      status: "healthy",
-    };
-  }
+	@ApiOperation({
+		summary: 'Health check',
+		description: 'This is the health check for the Gateway Service'
+	})
+	@ApiOkResponse({
+		description: 'The health of the Gateway Service',
+		type: HealthResponse
+	})
+	@Public()
+	@Get('health')
+	public getHealth() {
+		return {
+			status: 'healthy'
+		}
+	}
 }
