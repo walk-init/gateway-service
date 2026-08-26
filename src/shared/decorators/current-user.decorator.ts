@@ -1,8 +1,10 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common'
 
 export const CurrentUser = createParamDecorator(
-	(_: unknown, context: ExecutionContext) => {
+	(data: string | undefined, context: ExecutionContext) => {
 		const request = context.switchToHttp().getRequest()
-		return request.user ?? null
+		const user = request.user
+		if (!user) return null
+		return data ? user[data] : user
 	}
 )

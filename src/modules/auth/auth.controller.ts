@@ -1,7 +1,6 @@
 import {
 	Body,
 	Controller,
-	Get,
 	HttpCode,
 	HttpStatus,
 	Post,
@@ -10,139 +9,133 @@ import {
 	UnauthorizedException
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import { ApiBearerAuth, ApiOkResponse, ApiOperation } from '@nestjs/swagger'
-import { CurrentUser, Protected, Public } from '@shared/decorators'
+import { ApiOkResponse, ApiOperation } from '@nestjs/swagger'
+import { Public } from '@shared/decorators'
 import { isDevelopment } from '@shared/utils/isDevel'
-import type { Request, Response } from 'express'
+import type { CookieOptions, Request, Response } from 'express'
 import { lastValueFrom } from 'rxjs'
 
 import { AuthClientGrpc } from './auth.grpc'
-import { SendOtpRequest, VerifyOtpRequest } from './dto'
+import {
+	AccessTokenResponse,
+	LogoutResponse,
+	SendOtpRequest,
+	SendOtpResponse,
+	VerifyOtpRequest
+} from './dto'
 
-@Public()
 @Controller('auth')
 export class AuthController {
 	constructor(
 		private readonly authClientGrpc: AuthClientGrpc,
 		private readonly configService: ConfigService
 	) {}
+
+	@Public()
 	@ApiOperation({
 		summary: 'Send OTP',
 		description: 'Send OTP to the user'
 	})
 	@ApiOkResponse({
 		description: 'OTP sent successfully',
-		type: String
+		type: SendOtpResponse
 	})
 	@HttpCode(HttpStatus.OK)
 	@Post('otp/send')
-	public async sendOtp(@Body() sendOtpRequest: SendOtpRequest) {
-		return this.authClientGrpc.sendOtp(sendOtpRequest)
+	public sendOtp(@Body() sendOtpRequest: SendOtpRequest) {
+		return lastValueFrom(this.authClientGrpc.sendOtp(sendOtpRequest))
 	}
+
+	@Public()
 	@ApiOperation({
 		summary: 'Verify OTP',
 		description: 'Verify OTP'
 	})
 	@ApiOkResponse({
-		description: 'OTP verified successfully',
-		type: String
+		description:
+			'OTP verified successfully. Refresh token is set as an httpOnly cookie.',
+		type: AccessTokenResponse
 	})
 	@HttpCode(HttpStatus.OK)
 	@Post('otp/verify')
 	public async verifyOtp(
 		@Body() verifyOtpRequest: VerifyOtpRequest,
 		@Res({ passthrough: true }) res: Response
-	) {
-		// Переход из Observable в Promise с помощью lastValueFrom
+	): Promise<AccessTokenResponse> {
 		const { accessToken, refreshToken } = await lastValueFrom(
 			this.authClientGrpc.verifyOtp(verifyOtpRequest)
 		)
 		this.setCookieMethod(res, 'refreshToken', refreshToken)
-		return {
-			accessToken
-		}
+		return { accessToken }
 	}
+
+	@Public()
 	@ApiOperation({
 		summary: 'Refresh Token',
 		description: 'Refresh Token'
 	})
 	@ApiOkResponse({
-		description: 'Token refreshed successfully',
-		schema: {
-			type: 'object',
-			properties: {
-				accessToken: {
-					type: 'string',
-					example:
-						'N0tvOTdrSjdCTmhMOFVIM0tjRWRz.MTc4NjAyMzMwNQ.MTc4NjAyNDIwNQ.92fa2fa85ad816fd7bd9f58c3c0638c7789ee32239e113630c960e9b8e65717a'
-				},
-				refreshToken: {
-					type: 'string',
-					example:
-						'N0tvOTdrSjdCTmhMOFVIM0tjRWRz.MTc4NjAyMzMwNQ.MTc4ODYxNTMwNQ.2df8812da9d2d41655bbbd123786229a56e81cc1d0476a37d4d82c7491152c91'
-				}
-			}
-		}
+		description:
+			'Token refreshed successfully. Refresh token is set as an httpOnly cookie.',
+		type: AccessTokenResponse
 	})
 	@HttpCode(HttpStatus.OK)
 	@Post('refresh')
 	public async refreshToken(
 		@Req() req: Request,
 		@Res({ passthrough: true }) res: Response
-	): Promise<{ accessToken: string }> {
-		const refreshToken = req.cookies.refreshToken
+	): Promise<AccessTokenResponse> {
+		const refreshToken = req.signedCookies.refreshToken
 		if (!refreshToken) {
 			throw new UnauthorizedException(
 				'Unauthorized: Refresh token not found'
 			)
 		}
-		// Переход из Observable в Promise с помощью lastValueFrom
 		const { accessToken, refreshToken: newRefreshToken } =
 			await lastValueFrom(
 				this.authClientGrpc.refreshToken({ refreshToken })
 			)
 		this.setCookieMethod(res, 'refreshToken', newRefreshToken)
-		return {
-			accessToken
-		}
+		return { accessToken }
 	}
 
+	@Public()
 	@HttpCode(HttpStatus.OK)
+	@ApiOkResponse({
+		description: 'Refresh cookie cleared',
+		type: LogoutResponse
+	})
 	@Post('logout')
-	public async logout(
+	public logout(
 		@Res({ passthrough: true }) res: Response
-	): Promise<{ ok: boolean }> {
+	): LogoutResponse {
 		this.clearCookieMethod(res, 'refreshToken')
 		return { ok: true }
 	}
 
-	@Protected()
-	@ApiBearerAuth()
-	@Get('account')
-	public async getAccount(@CurrentUser('id') id: string) {
-		return id
+	private cookieOptions(): CookieOptions {
+		return {
+			httpOnly: true,
+			signed: true,
+			secure: !isDevelopment(this.configService),
+			sameSite: 'lax',
+			domain: this.configService.getOrThrow<string>('COOKIE_DOMAIN'),
+			path: '/'
+		}
 	}
 
 	private setCookieMethod(
 		res: Response,
-		CookieName: string,
+		cookieName: string,
 		token: string
 	): void {
-		res.cookie(CookieName, token, {
-			httpOnly: true,
-			secure: !isDevelopment(this.configService),
-			sameSite: 'lax',
-			domain: this.configService.getOrThrow<string>('COOKIE_DOMAIN'),
-			maxAge: this.configService.getOrThrow<number>('COOKIE_MAX_AGE')
+		res.cookie(cookieName, token, {
+			...this.cookieOptions(),
+			maxAge: Number(this.configService.getOrThrow('COOKIE_MAX_AGE'))
 		})
 	}
-	private clearCookieMethod(res: Response, CookieName: string): void {
-		res.clearCookie(CookieName, {
-			httpOnly: true,
-			secure: !isDevelopment(this.configService),
-			sameSite: 'lax',
-			domain: this.configService.getOrThrow<string>('COOKIE_DOMAIN'),
-			expires: new Date(0)
-		})
+
+	private clearCookieMethod(res: Response, cookieName: string): void {
+		res.clearCookie(cookieName, this.cookieOptions())
 	}
 }

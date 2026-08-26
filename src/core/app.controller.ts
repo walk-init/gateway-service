@@ -10,6 +10,7 @@ export class AppController {
 		summary: 'Welcome to the Gateway Service',
 		description: 'This is the welcome message for the Gateway Service'
 	})
+	@Public()
 	@Get()
 	public getHello() {
 		return 'Hello World'

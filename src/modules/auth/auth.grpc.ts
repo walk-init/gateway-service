@@ -13,7 +13,8 @@ import { Observable } from 'rxjs'
 
 @Injectable()
 export class AuthClientGrpc implements OnModuleInit {
-	private authService: AuthServiceClient
+	// Считаю, что логичение, с такой инциализацией модуль не вызовут, и не будет undefined в запросах
+	private authService!: AuthServiceClient
 
 	public constructor(
 		@Inject('AUTH_PACKAGE') private readonly client: ClientGrpc
