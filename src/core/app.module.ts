@@ -1,5 +1,6 @@
 import { AccountModule } from '@modules/account/account.module'
 import { AuthModule } from '@modules/auth/auth.module'
+import { UsersModule } from '@modules/users/users.module'
 import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { APP_GUARD } from '@nestjs/core'
@@ -19,7 +20,8 @@ import { getPassportConfig } from './config'
 			inject: [ConfigService]
 		}),
 		AuthModule,
-		AccountModule
+		AccountModule,
+		UsersModule
 	],
 	controllers: [AppController],
 	providers: [

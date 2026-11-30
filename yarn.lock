@@ -2418,13 +2418,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@walkcat/contracts@npm:^1.0.9":
-  version: 1.0.9
-  resolution: "@walkcat/contracts@npm:1.0.9"
+"@walkcat/contracts@npm:^1.1.2":
+  version: 1.1.2
+  resolution: "@walkcat/contracts@npm:1.1.2"
   dependencies:
     "@nestjs/microservices": "npm:^11.1.24"
     rxjs: "npm:^7.8.2"
-  checksum: 10c0/643aed0428e38fbf8a8e0270ea3fbc571cf9a1c7fb2cd011a63dec6f8498f341b6cba0f78d31fc2591984fc7eec8cc1b22492a4585c07244bb2378d7aff748c5
+  checksum: 10c0/88ff04de94f07973e7d3246201fe2f16bdabf9b33afc2c4ea1f59d4d4c43e2a8d4bf6b982e787d74da15e471cb404654bdbf9cfcd2a4ce8b55d98863da0c3212
   languageName: node
   linkType: hard
 
@@ -4334,7 +4334,7 @@ __metadata:
     "@types/node": "npm:^22.10.7"
     "@types/supertest": "npm:^6.0.2"
     "@walkcat/common": "npm:^1.0.0"
-    "@walkcat/contracts": "npm:^1.0.9"
+    "@walkcat/contracts": "npm:^1.1.2"
     "@walkcat/core": "npm:^1.0.4"
     "@walkcat/passport": "npm:^1.0.2"
     class-transformer: "npm:^0.5.1"
