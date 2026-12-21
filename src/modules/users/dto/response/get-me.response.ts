@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 
-export class GetMeResponse {
+export class GetMeResponseDto {
 	@ApiProperty({
 		example: 'eG5Ov0ttIlJZs1IduBr'
 	})

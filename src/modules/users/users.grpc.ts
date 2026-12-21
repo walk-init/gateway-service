@@ -1,7 +1,14 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common'
 import type { ClientGrpc } from '@nestjs/microservices'
-import { UsersServiceClient } from '@walkcat/contracts/gen/users'
-import type { GetMeRequest, GetMeResponse } from '@walkcat/contracts/gen/users'
+import type {
+	DeleteUserRequest,
+	DeleteUserResponse,
+	GetMeRequest,
+	GetMeResponse,
+	PatchUserRequest,
+	PatchUserResponse,
+	UsersServiceClient
+} from '@walkcat/contracts/gen/users'
 import { firstValueFrom } from 'rxjs'
 
 @Injectable()
@@ -19,5 +26,15 @@ export class UsersGrpcService implements OnModuleInit {
 
 	public getMe(request: GetMeRequest): Promise<GetMeResponse> {
 		return firstValueFrom(this.usersService.getMe(request))
+	}
+
+	public updateUser(request: PatchUserRequest): Promise<PatchUserResponse> {
+		return firstValueFrom(this.usersService.patchUser(request))
+	}
+
+	public deleteUser(
+		request: DeleteUserRequest
+	): Promise<DeleteUserResponse> {
+		return firstValueFrom(this.usersService.deleteUser(request))
 	}
 }

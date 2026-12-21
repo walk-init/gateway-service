@@ -1,5 +1,6 @@
-import { Inject, Injectable, OnModuleInit } from '@nestjs/common'
+import { Injectable, OnModuleInit } from '@nestjs/common'
 import type { ClientGrpc } from '@nestjs/microservices'
+import { InjectGrpcClient } from '@walkcat/common'
 import {
 	AuthServiceClient,
 	RefreshTokenRequest,
@@ -13,12 +14,12 @@ import { Observable } from 'rxjs'
 
 @Injectable()
 export class AuthClientGrpc implements OnModuleInit {
-	// Считаю, что логичение, с такой инциализацией модуль не вызовут, и не будет undefined в запросах
 	private authService!: AuthServiceClient
 
 	public constructor(
-		@Inject('AUTH_PACKAGE') private readonly client: ClientGrpc
+		@InjectGrpcClient('AUTH_PACKAGE') private readonly client: ClientGrpc
 	) {}
+
 	public onModuleInit() {
 		this.authService =
 			this.client.getService<AuthServiceClient>('AuthService')
@@ -27,9 +28,11 @@ export class AuthClientGrpc implements OnModuleInit {
 	public sendOtp(request: SendOTPRequest): Observable<SendOTPResponse> {
 		return this.authService.sendOtp(request)
 	}
+
 	public verifyOtp(request: VerifyOTPRequest): Observable<VerifyOTPResponse> {
 		return this.authService.verifyOtp(request)
 	}
+
 	public refreshToken(
 		request: RefreshTokenRequest
 	): Observable<RefreshTokenResponse> {
