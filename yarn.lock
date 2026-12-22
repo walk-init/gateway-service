@@ -2411,9 +2411,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@walkcat/common@file:../common/walkcat-common-1.1.2.tgz::locator=gateway-service%40workspace%3A.":
+"@walkcat/common@npm:^1.1.2":
   version: 1.1.2
-  resolution: "@walkcat/common@file:../common/walkcat-common-1.1.2.tgz#../common/walkcat-common-1.1.2.tgz::hash=492039&locator=gateway-service%40workspace%3A."
+  resolution: "@walkcat/common@npm:1.1.2"
   dependencies:
     "@walkcat/contracts": "npm:^1.1.3"
   peerDependencies:
@@ -2423,7 +2423,7 @@ __metadata:
     "@nestjs/microservices": ^11.0.0
     reflect-metadata: ^0.1.12 || ^0.2.0
     rxjs: ^7.1.0
-  checksum: 10c0/d5062915f0bbb45a90761a0343a6c4adf0aa7b1f006ab1afcf9ddd893c9af93e02b8a57dd9573937b695c77aba704fecd8afc0aa6bf996df4c5804c7b35dd8e7
+  checksum: 10c0/4b937a692ae44cba58ba310e50f5690d4c69df481762ee400c779586af7fcc6a79b1629c2f629fcd0f8da3c2192499ac163664bb1c01bb9c93bcceeaa0cc3c62
   languageName: node
   linkType: hard
 
@@ -4342,7 +4342,7 @@ __metadata:
     "@types/jest": "npm:^30.0.0"
     "@types/node": "npm:^22.10.7"
     "@types/supertest": "npm:^6.0.2"
-    "@walkcat/common": "file:../common/walkcat-common-1.1.2.tgz"
+    "@walkcat/common": "npm:^1.1.2"
     "@walkcat/contracts": "npm:^1.1.3"
     "@walkcat/core": "npm:^1.0.4"
     "@walkcat/passport": "npm:^1.0.2"

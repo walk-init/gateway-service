@@ -1,5 +1,6 @@
-import { Inject, Injectable, OnModuleInit } from '@nestjs/common'
+import { Injectable, OnModuleInit } from '@nestjs/common'
 import type { ClientGrpc } from '@nestjs/microservices'
+import { InjectGrpcClient } from '@walkcat/common'
 import type {
 	DeleteUserRequest,
 	DeleteUserResponse,
@@ -16,7 +17,7 @@ export class UsersGrpcService implements OnModuleInit {
 	private usersService!: UsersServiceClient
 
 	public constructor(
-		@Inject('USERS_PACKAGE') private readonly client: ClientGrpc
+		@InjectGrpcClient('USERS_PACKAGE') private readonly client: ClientGrpc
 	) {}
 
 	public onModuleInit() {
