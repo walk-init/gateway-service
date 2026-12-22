@@ -1,7 +1,6 @@
 import { Body, Controller, Get, Post } from '@nestjs/common'
 import { ApiBearerAuth, ApiOkResponse, ApiOperation } from '@nestjs/swagger'
 import { CurrentUser, Protected } from '@shared/decorators'
-import { lastValueFrom } from 'rxjs'
 
 import { AccountClientGrpc } from './account.grpc'
 import {
@@ -30,7 +29,7 @@ export class AccountController {
 	})
 	@Get()
 	public getAccount(@CurrentUser('id') id: string) {
-		return lastValueFrom(this.accountClientGrpc.getAccount({ id }))
+		return this.accountClientGrpc.call('getAccount', { id })
 	}
 
 	@ApiOperation({
@@ -47,12 +46,10 @@ export class AccountController {
 		@CurrentUser('id') id: string,
 		@Body() body: InitEmailChangeRequest
 	) {
-		return lastValueFrom(
-			this.accountClientGrpc.initEmailChange({
-				...body,
-				userId: id
-			})
-		)
+		return this.accountClientGrpc.call('initEmailChange', {
+			...body,
+			userId: id
+		})
 	}
 
 	@ApiOperation({
@@ -69,12 +66,10 @@ export class AccountController {
 		@CurrentUser('id') id: string,
 		@Body() body: InitPhoneChangeRequest
 	) {
-		return lastValueFrom(
-			this.accountClientGrpc.initPhoneChange({
-				...body,
-				userId: id
-			})
-		)
+		return this.accountClientGrpc.call('initPhoneChange', {
+			...body,
+			userId: id
+		})
 	}
 
 	@ApiOperation({
@@ -91,12 +86,10 @@ export class AccountController {
 		@CurrentUser('id') id: string,
 		@Body() body: ConfirmEmailChangeRequest
 	) {
-		return lastValueFrom(
-			this.accountClientGrpc.confirmEmailChange({
-				...body,
-				userId: id
-			})
-		)
+		return this.accountClientGrpc.call('confirmEmailChange', {
+			...body,
+			userId: id
+		})
 	}
 
 	@ApiOperation({
@@ -113,11 +106,9 @@ export class AccountController {
 		@CurrentUser('id') id: string,
 		@Body() body: ConfirmPhoneChangeRequest
 	) {
-		return lastValueFrom(
-			this.accountClientGrpc.confirmPhoneChange({
-				...body,
-				userId: id
-			})
-		)
+		return this.accountClientGrpc.call('confirmPhoneChange', {
+			...body,
+			userId: id
+		})
 	}
 }

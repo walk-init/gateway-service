@@ -13,7 +13,6 @@ import { ApiOkResponse, ApiOperation } from '@nestjs/swagger'
 import { Public } from '@shared/decorators'
 import { isDevelopment } from '@shared/utils/isDevel'
 import type { CookieOptions, Request, Response } from 'express'
-import { lastValueFrom } from 'rxjs'
 
 import { AuthClientGrpc } from './auth.grpc'
 import {
@@ -43,7 +42,7 @@ export class AuthController {
 	@HttpCode(HttpStatus.OK)
 	@Post('otp/send')
 	public sendOtp(@Body() sendOtpRequest: SendOtpRequest) {
-		return lastValueFrom(this.authClientGrpc.sendOtp(sendOtpRequest))
+		return this.authClientGrpc.call('sendOtp', sendOtpRequest)
 	}
 
 	@Public()
@@ -62,8 +61,9 @@ export class AuthController {
 		@Body() verifyOtpRequest: VerifyOtpRequest,
 		@Res({ passthrough: true }) res: Response
 	): Promise<AccessTokenResponse> {
-		const { accessToken, refreshToken } = await lastValueFrom(
-			this.authClientGrpc.verifyOtp(verifyOtpRequest)
+		const { accessToken, refreshToken } = await this.authClientGrpc.call(
+			'verifyOtp',
+			verifyOtpRequest
 		)
 		this.setCookieMethod(res, 'refreshToken', refreshToken)
 		return { accessToken }
@@ -92,9 +92,7 @@ export class AuthController {
 			)
 		}
 		const { accessToken, refreshToken: newRefreshToken } =
-			await lastValueFrom(
-				this.authClientGrpc.refreshToken({ refreshToken })
-			)
+			await this.authClientGrpc.call('refreshToken', { refreshToken })
 		this.setCookieMethod(res, 'refreshToken', newRefreshToken)
 		return { accessToken }
 	}
@@ -106,9 +104,7 @@ export class AuthController {
 		type: LogoutResponse
 	})
 	@Post('logout')
-	public logout(
-		@Res({ passthrough: true }) res: Response
-	): LogoutResponse {
+	public logout(@Res({ passthrough: true }) res: Response): LogoutResponse {
 		this.clearCookieMethod(res, 'refreshToken')
 		return { ok: true }
 	}
