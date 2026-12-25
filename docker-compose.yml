@@ -9,7 +9,7 @@ services:
             dockerfile: Dockerfile
         restart: always
         env_file:
-            - .env
+            - .env.production.local
         ports:
             - 4000:4000
         healthcheck:
