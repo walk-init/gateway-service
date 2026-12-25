@@ -1,0 +1,24 @@
+version: '3.9'
+
+services:
+    gateway-service:
+        container_name: gateway-service
+        image: walkcat/gateway-service:dev
+        build:
+            context: .
+            dockerfile: Dockerfile
+        restart: always
+        env_file:
+            - .env
+        ports:
+            - 4000:4000
+        healthcheck:
+            test: ['CMD', 'curl', '-f', 'http://localhost:4000/health']
+            interval: 30s
+            timeout: 10s
+            retries: 3
+        networks:
+            - walkcat-network
+networks:
+    walkcat-network:
+        external: true
